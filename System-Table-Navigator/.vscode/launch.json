@@ -2,12 +2,12 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "UA",
+            "name": "TableNavigator",
             "request": "launch",
             "tenant": "d01faa74-04b0-4163-a1fd-6f4cca10e2b0",
-            "environmentName": "UA",
+            "environmentName": "TableNavigator",
             "type": "al",
-            "startupObjectId": 50101,
+            "startupObjectId": 88000,
             "startupObjectType": "Page",
             "breakOnError": true,
             "launchBrowser": false,
