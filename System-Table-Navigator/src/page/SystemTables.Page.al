@@ -15,37 +15,31 @@ page 88000 "System Tables"
             {
                 field("Display Name"; Rec."Display Name")
                 {
+                    ToolTip = 'Name of the system table, page, or category';
                     StyleExpr = StyleExp;
-                }
-                field("Object ID"; Rec."Object ID")
-                {
-                    ToolTip = 'Specifies the ID of the object.';
-                    HideValue = HideValues;
-                }
-
-                field("Table Name"; Rec."Table Name")
-                {
-                    ToolTip = 'Specifies the name of the object.';
-                    HideValue = HideValues;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies detailed description';
+                    ToolTip = 'Detailed description of purpose and usage';
+                }
+                field("Object ID"; Rec."Object ID")
+                {
+                    ToolTip = 'Business Central object ID for the table';
                     HideValue = HideValues;
                 }
-                // field("Direct Table Access"; Rec."Direct Table Access")
-                // {
-                //     ToolTip = 'Specifies whether table can be opened directly.';
-                //     HideValue = HideValues;
-                // }
-                field(PageId; Rec."Page Id")
+                field("Page Id"; Rec."Page Id")
                 {
-                    ToolTip = 'Page id to run.';
+                    ToolTip = 'Page ID to open for viewing or managing this table';
+                    HideValue = HideValues;
+                }
+                field("Table Name"; Rec."Table Name")
+                {
+                    ToolTip = 'Technical table name in Business Central';
                     HideValue = HideValues;
                 }
                 field("Blog links"; Rec."Blog links")
                 {
-                    ToolTip = 'Open related blog';
+                    ToolTip = 'External blog articles and documentation links';
                     HideValue = HideValues;
                 }
             }
@@ -60,12 +54,12 @@ page 88000 "System Tables"
                 ApplicationArea = All;
                 Caption = 'Refresh table list';
                 Image = ResetStatus;
+                ToolTip = 'Reload the system tables catalog with latest data';
+
                 trigger OnAction()
                 begin
-                    if Confirm('Refresh the list of system tables?') then begin
-                        Rec.FillSystemTables();
-                        CurrPage.Update(false);
-                    end;
+                    Rec.FillSystemTables();
+                    CurrPage.Update(false);
                 end;
             }
             action("Open Table")
@@ -73,7 +67,9 @@ page 88000 "System Tables"
                 ApplicationArea = All;
                 Caption = 'Open Table';
                 Image = Open;
+                ToolTip = 'Open the selected system table in a new browser tab';
                 Enabled = Rec."Object ID" <> 0;
+
                 trigger OnAction()
                 begin
                     Hyperlink(GetUrl(ClientType::Current, CompanyName, ObjectType::Table, Rec."Object ID"));
@@ -84,7 +80,9 @@ page 88000 "System Tables"
                 ApplicationArea = All;
                 Caption = 'Open Page';
                 Image = Open;
+                ToolTip = 'Open the associated page for this system table';
                 Enabled = Rec."Page Id" <> 0;
+
                 trigger OnAction()
                 begin
                     Page.Run(Rec."Page Id");
@@ -95,7 +93,9 @@ page 88000 "System Tables"
                 ApplicationArea = All;
                 Caption = 'Open Blog';
                 Image = Open;
+                ToolTip = 'Open related blog article or documentation in browser';
                 Enabled = Rec."Blog links" <> '';
+
                 trigger OnAction()
                 begin
                     Hyperlink(Rec."Blog links");
@@ -106,6 +106,8 @@ page 88000 "System Tables"
                 ApplicationArea = All;
                 Caption = 'Environment  Information';
                 Image = Open;
+                ToolTip = 'Display environment details including tenant ID, user ID, and Azure AD information';
+
                 trigger OnAction()
                 var
                     EnvironmentInfo: Codeunit "Environment Information";
@@ -128,6 +130,8 @@ page 88000 "System Tables"
                 ApplicationArea = All;
                 Caption = 'Application Information';
                 Image = Open;
+                ToolTip = 'Display Business Central application version, build, and platform details';
+
                 trigger OnAction()
                 var
                     AppSysConstants: Codeunit "Application System Constants";

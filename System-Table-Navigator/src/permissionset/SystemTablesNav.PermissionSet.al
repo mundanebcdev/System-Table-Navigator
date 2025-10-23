@@ -11,5 +11,6 @@ permissionset 88000 "System Tables Nav"
         page "System Tables" = X,
         page "Table Relations Metadata" = X,
         codeunit SystemTablesInstall = X,
-        page "Page Actions" = X;
+        page "Page Actions" = X,
+        page "Page Control Field" = X;
 }

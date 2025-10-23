@@ -28,7 +28,8 @@
   "runtime": "15.0",
   "suppressWarnings": [
     "AA0218",
-    "AA0217"
+    "AA0217",
+    "AA0248"
   ],
   "features": [
     "NoImplicitWith"
