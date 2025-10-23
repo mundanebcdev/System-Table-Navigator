@@ -1,9 +1,10 @@
 page 88000 "System Tables"
 {
     ApplicationArea = All;
-    Caption = 'System Tables';
+    Caption = 'System Table Navigator';
     PageType = List;
     SourceTable = "System Tables";
+    SourceTableTemporary = true;
     UsageCategory = Administration;
 
     layout
@@ -12,13 +13,9 @@ page 88000 "System Tables"
         {
             repeater(General)
             {
-                IndentationColumn = Rec.Indentation;
-                ShowAsTree = true;
-
-                field("Table Caption"; Rec."Table Caption")
+                field("Display Name"; Rec."Display Name")
                 {
                     StyleExpr = StyleExp;
-
                 }
                 field("Object ID"; Rec."Object ID")
                 {
@@ -61,16 +58,14 @@ page 88000 "System Tables"
             action(Reset)
             {
                 ApplicationArea = All;
-                Caption = 'Reset table list';
+                Caption = 'Refresh table list';
                 Image = ResetStatus;
                 trigger OnAction()
-                var
-                    SystemTables: Record "System Tables";
                 begin
-                    if not SystemTables.IsEmpty() then
-                        if not Confirm('All records will be re-created to default state.') then
-                            exit;
-                    Rec.FillSystemTables();
+                    if Confirm('Refresh the list of system tables?') then begin
+                        Rec.FillSystemTables();
+                        CurrPage.Update(false);
+                    end;
                 end;
             }
             action("Open Table")
@@ -168,6 +163,11 @@ page 88000 "System Tables"
         }
     }
 
+    trigger OnOpenPage()
+    begin
+        Rec.FillSystemTables();
+    end;
+
     trigger OnAfterGetRecord()
     begin
         SetStyle();
@@ -177,11 +177,10 @@ page 88000 "System Tables"
     begin
         Clear(StyleExp);
         Clear(HideValues);
-        if Rec.Indentation = 0 then begin
+        if Rec."Entry Type" = Rec."Entry Type"::Category then begin
             StyleExp := 'Strong';
             HideValues := true;
         end;
-
     end;
 
     var
